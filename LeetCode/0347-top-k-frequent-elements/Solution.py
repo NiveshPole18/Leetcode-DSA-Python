@@ -1,10 +1,26 @@
+import heapq
+
 class Solution:
-    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
-        freq={}
-        for i in nums:
-            if i in freq:
-                freq[i]+=1
+    def topKFrequent(self, nums, k):
+        count = {}
+
+        for num in nums:
+            if num in count:
+                count[num] += 1
             else:
-                freq[i]=1
-        result=sorted(freq,key=freq.get,reverse=True)
-        return result[:k]
+                count[num] = 1
+
+        heap = []
+
+        for num in count:
+            heapq.heappush(heap, (count[num], num))
+
+            if len(heap) > k:
+                heapq.heappop(heap)
+
+        result = []
+
+        for item in heap:
+            result.append(item[1])
+
+        return result
