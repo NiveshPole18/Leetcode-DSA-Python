@@ -1,17 +1,23 @@
 class Solution:
     def generateParenthesis(self, n: int) -> list[str]:
         result=[]
+        current=[]
 
-        def backtracks(s,left,right):
-            if len(s)==2*n:
-                result.append(s)
-                return 
 
-            if left<n:
-                backtracks(s+ "(",left+1,right)
+        def backtrack(open_count,close_count):
+            if len(current)==2*n:
+                result.append("".join(current))
+                return
 
-            if right < left:
-                backtracks(s+ ")",left,right+1)
+            if open_count<n:
+                current.append("(")
+                backtrack(open_count+1,close_count)
+                current.pop()
 
-        backtracks("",0,0)
+            if close_count<open_count:
+                current.append(")")
+                backtrack(open_count,close_count+1)
+                current.pop()
+
+        backtrack(0,0)
         return result
